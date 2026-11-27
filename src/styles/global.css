@@ -555,6 +555,9 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 900; }
 .split-text table { margin-bottom: 0; }
 .split.is-device { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; } /* 直式手機情境圖（例：甜心卡） */
 .split.is-device > .split-media { aspect-ratio: 1024 / 1536; max-height: 560px; }
+.split.is-video > .split-media { aspect-ratio: 9 / 16; width: min(100%, 340px); max-height: none; justify-self: center; background: none; border: 0; } /* 直式情境影片（例：Bot 真人服務） */
+@media (max-width: 760px) { .split.is-video { grid-template-columns: 1fr; } .split.is-video > .split-media { width: min(100%, 300px); } }
+.split-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 16px; }
 .split.is-illust { align-items: center; } /* 文字旁的插圖（例：甜心卡角色分工） */
 .split.is-illust > .split-media { aspect-ratio: 900 / 582; }
 /* 從 LOGO 推導介面語言：對照表＋LOGO 並排 */

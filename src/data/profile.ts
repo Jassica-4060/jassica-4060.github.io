@@ -74,7 +74,5 @@ export const profile = {
   cv: '/cv/C-MIN-Designer-CV-A4.png',
   contacts: [
     { label: '104 履歷', url: 'https://pda.104.com.tw/profile/share/ia8w4cI67carNd7r7fh9XjGNpJuJB6Rb' },
-    { label: 'Cake 履歷', url: '' },
-    { label: 'LinkedIn', url: '' },
   ],
 };

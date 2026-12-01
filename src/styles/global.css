@@ -486,13 +486,17 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 900; }
 .team-node.is-me { background: #f8e0ab; }
 .team-node.is-dev { background: color-mix(in srgb, #4c6fa8 40%, transparent); }
 .team-arrow { font-size: 18px; font-weight: 900; }
-/* 分工圖＋原型測試對象：測試圈放在「我」的左斜下方，用 ↗ 指回去；寬度不夠時退回一般換行 */
+/* 分工圖＋獨立節點（例：原型測試對象）：不屬於主流程，獨立放在流程下方；寬螢幕放在「我」的左斜下方並用 ↗ 指回去 */
+.team.has-validate { margin-bottom: 10px; }
+.team-aside { display: flex; margin: 0 0 1.4em; }
 @media (min-width: 1240px) {
-  .team.has-validate { display: grid; grid-template-columns: repeat(10, auto); justify-content: start; column-gap: 14px; row-gap: 10px; }
-  .team.has-validate .team-node { width: 158px; height: 158px; }
-  .team.has-validate .is-tester { grid-row: 2; grid-column: 1 / 3; justify-self: end; transform: translateX(56px); position: relative; }
-  .team.has-validate .is-tester::after { content: '↗'; position: absolute; top: -2px; right: -18px; font-size: 26px; font-weight: 900; line-height: 1; color: var(--ink); }
+  .team.has-validate { flex-wrap: nowrap; gap: 14px; } /* 6 個圈排成一列 */
+  .team.has-validate .team-node, .team-aside .team-node { width: 158px; height: 158px; }
+  .team-aside { padding-left: 88px; } /* 放在第一個「我」圈的左斜下方 */
+  .team-aside .team-node { position: relative; }
+  .team-aside .team-node::after { content: '↗'; position: absolute; top: 2px; right: -14px; font-size: 18px; font-weight: 900; line-height: 1; color: var(--ink); } /* 大小粗細同 .team-arrow */
 }
+@media (max-width: 640px) { .team-aside { justify-content: center; } }
 @media (max-width: 640px) {
   .team { gap: 12px; justify-content: center; }
   .team-node { width: 128px; height: 128px; font-size: 14px; }

@@ -453,7 +453,7 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 900; }
 .oc-num .oc-from { font-size: 1.1rem; font-weight: 700; color: var(--ink-soft); margin: 0 8px 0 0; vertical-align: 0.35em; }
 .oc-stat strong { font-size: 1rem; }
 .oc-stat p:last-child { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.6; }
-/* 問題卡：團隊卡在哪 → 我怎麼做 → 帶來的改變 */
+/* 問題卡：問題 → 做法 → 結果 */
 .oc-cases { display: grid; gap: 14px; }
 .oc-case { border: 2px solid var(--ink); border-radius: 16px; padding: 20px 22px; display: grid; gap: 14px; }
 .oc-case-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
@@ -463,6 +463,17 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 900; }
 .oc-case-body dt { font-size: 0.85rem; font-weight: 900; color: var(--ink-soft); padding-top: 2px; }
 .oc-case-body dd { margin: 0; line-height: 1.7; }
 .oc-case-body dd:last-of-type { padding-left: 12px; border-left: 4px solid var(--accent); font-weight: 700; }
+/* 問題卡水平並排：三欄對齊上方三個數字（數字欄間距同卡片間距，分隔線對齊卡片左框） */
+@media (min-width: 901px) {
+  .oc-stats.is-aligned { column-gap: 14px; }
+  .oc-cases.is-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .oc-cases.is-row .oc-case { align-content: start; padding: 18px; gap: 12px; }
+  .oc-cases.is-row .oc-case-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .oc-cases.is-row .oc-case-head h3 { font-size: 1.05rem; }
+  .oc-cases.is-row .oc-case-body { grid-template-columns: 1fr; gap: 2px; }
+  .oc-cases.is-row .oc-case-body dd { margin-bottom: 10px; font-size: 0.95rem; line-height: 1.65; }
+  .oc-cases.is-row .oc-case-body dd:last-of-type { margin-bottom: 0; }
+}
 .oc-reuse { font-weight: 700; }
 .oc-note { font-size: 0.82rem; color: var(--ink-soft); }
 @media (max-width: 640px) {

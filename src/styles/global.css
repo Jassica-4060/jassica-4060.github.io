@@ -79,6 +79,8 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 900; }
   font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
 }
 .eyebrow::before { content: ''; width: 28px; height: 3px; background: currentColor; }
+/* 左右兩側都有橫線的版本（例：首頁主視覺）；負邊距抵掉最後一個字的字距，讓左右間距相等 */
+.eyebrow--both::after { content: ''; width: 28px; height: 3px; background: currentColor; margin-left: -0.14em; }
 
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
